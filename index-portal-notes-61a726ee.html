@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pg模拟器 · 资料索引 & 信息整理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fae8d4 0%, #f5d7b3 50%, #efc99a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+            color: #2c2a28;
+        }
+
+        .page-wrapper {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* 白色卡片基式 */
+        .card {
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 12px 28px rgba(100, 60, 30, 0.08), 0 4px 12px rgba(0,0,0,0.02);
+            padding: 2.2rem 2.5rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 18px 32px rgba(120, 80, 40, 0.10);
+            transform: translateY(-2px);
+        }
+
+        /* hero 区 */
+        .hero {
+            text-align: center;
+            padding: 3.5rem 2.5rem 2.8rem;
+            background: rgba(255, 255, 245, 0.6);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 235, 200, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #7a4a2e, #a86f4a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #4a3f37;
+            max-width: 680px;
+            margin: 0 auto 1.2rem;
+            opacity: 0.9;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #efe3d5;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #5d4638;
+            font-weight: 450;
+            margin-top: 0.2rem;
+        }
+
+        /* 优势区 —— 网格卡片 */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 1.2rem;
+            box-shadow: 0 6px 16px rgba(80, 50, 20, 0.04);
+            text-align: center;
+            border: 1px solid rgba(235, 215, 190, 0.3);
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover {
+            background: #fefaf6;
+            border-color: #dcc4ad;
+        }
+
+        .feature-card .emoji-icon {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 0.6rem;
+            line-height: 1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 520;
+            color: #3f3229;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #5e5147;
+        }
+
+        /* 说明区（混合内容） */
+        .explain-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .explain-main {
+            flex: 2;
+            min-width: 260px;
+        }
+
+        .explain-side {
+            flex: 1.2;
+            min-width: 200px;
+            background: #f8f1ea;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+        }
+
+        .explain-main h2 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #4b382b;
+            border-left: 4px solid #c9a785;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .explain-main p {
+            margin-bottom: 1rem;
+            color: #3f362f;
+        }
+
+        .explain-main strong {
+            color: #7a4e31;
+        }
+
+        .explain-side h3 {
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: #3f3229;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px dashed #d6bfab;
+        }
+
+        .explain-side ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .explain-side li {
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #e6d6c6;
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .explain-side li::before {
+            content: "·";
+            color: #bf9f84;
+            font-weight: bold;
+            margin-right: 0.3rem;
+        }
+
+        .inline-link {
+            color: #7a4a2e;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .inline-link:hover {
+            border-bottom-color: #af7d59;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            padding: 2rem 2.2rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #4b382b;
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee3d8;
+            padding-bottom: 1rem;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #3f3229;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .faq-q::before {
+            content: "Q";
+            background: #dcc4ad;
+            color: #4f3a2b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .faq-a {
+            margin-top: 0.2rem;
+            margin-left: 2.3rem;
+            color: #5a4c41;
+            font-size: 0.95rem;
+        }
+
+        /* 底部链接 */
+        .bottom-links {
+            text-align: center;
+            padding: 1.8rem 1rem;
+            background: transparent;
+        }
+
+        .bottom-links p {
+            margin-bottom: 0.6rem;
+            color: #4d3d31;
+        }
+
+        .bottom-links a {
+            color: #7a4a2e;
+            text-decoration: none;
+            border-bottom: 1px solid #d6bfab;
+            font-weight: 450;
+            margin: 0 0.2rem;
+            transition: border-color 0.15s;
+        }
+
+        .bottom-links a:hover {
+            border-bottom-color: #7a4a2e;
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: #8b7a6b;
+            margin-top: 0.8rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 780px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .card {
+                padding: 1.6rem 1.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .explain-section {
+                flex-direction: column;
+            }
+            body {
+                padding: 1rem 0.6rem;
+            }
+            .hero {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <!-- hero区 -->
+    <div class="card hero">
+        <h1>资料整理 · pg模拟器</h1>
+        <p>从信息索引的视角，把关于 pg模拟器 的功能特点、使用场景和常见疑问整理成一份简明参考。不评价、不诱导，只做客观的内容聚合。</p>
+        <span class="tagline">📋 内容索引 · 生活化视角</span>
+    </div>
+
+    <!-- 优势区 (三个卡片，信息整理角度) -->
+    <div class="grid-3">
+        <div class="feature-card">
+            <span class="emoji-icon">📂</span>
+            <h3>分类索引</h3>
+            <p>将 pg模拟器 相关的模块、版本与参考文档按类别梳理，便于快速定位感兴趣的方向。</p>
+        </div>
+        <div class="feature-card">
+            <span class="emoji-icon">🔍</span>
+            <h3>信息溯源</h3>
+            <p>收录来自社区与官方渠道的说明，保留原始语境，方便使用者自行判断与验证。</p>
+        </div>
+        <div class="feature-card">
+            <span class="emoji-icon">🧩</span>
+            <h3>场景映射</h3>
+            <p>把常见的使用需求与 pg模拟器 的功能点对应起来，降低理解门槛，更适合日常参考。</p>
+        </div>
+    </div>
+
+    <!-- 说明区 (混合内容：主说明 + 侧边栏) -->
+    <div class="card explain-section">
+        <div class="explain-main">
+            <h2>从信息索引看 pg模拟器</h2>
+            <p><strong>pg模拟器</strong> 并不是一个单一的产品名称，而是一类涉及模拟环境的工具或服务的统称。在实际使用中，它可能指向不同的实现方式：有的偏重功能演示，有的提供接口模拟，也有的专注于特定操作系统的兼容层。正因为如此，从资料整理的角度出发，我们更建议先明确自己的具体需求——是想要测试某个流程，还是希望体验特定环境下的表现。</p>
+            <p>如果你已经对 <a href="https://index-portal-pg.com" class="inline-link">pg模拟器</a> 有所耳闻，但还不太清楚它是否适合你眼下的场景，不妨先看看下面这些常见的信息维度：它通常涵盖哪些能力？运行条件有什么大致要求？社区里有哪些讨论可以借鉴？把这些内容放在一起对比，往往比单看某一段介绍更清晰。</p>
+            <p>另外，因为模拟器相关的术语在不同语境下含义可能略有差异，所以索引时留意上下文会很有帮助。我们也在持续收集和更新相关的说明片段，让信息之间的关联更自然，减少重复查找的麻烦。</p>
+        </div>
+        <div class="explain-side">
+            <h3>信息速览</h3>
+            <ul>
+                <li>功能倾向：模拟/演示/适配</li>
+                <li>常见称呼：pg模拟器、模拟环境</li>
+                <li>索引分类：工具·文档·讨论</li>
+                <li>内容来源：社区 &amp; 公开资料</li>
+                <li>信息特点：碎片化，需交叉参考</li>
+                <li>建议：先定场景，再匹配功能</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="card faq-summary">
+        <h2>FAQ 摘要 · 常见疑问</h2>
+        <div class="faq-item">
+            <div class="faq-q">pg模拟器 和常规模拟器有什么区别？</div>
+            <div class="faq-a">主要区别在于目标环境与使用方式。pg模拟器 通常针对特定应用或系统层进行模拟，而广义模拟器覆盖范围更广。建议根据你需要的兼容性查找具体说明。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">如何确认 pg模拟器 适合我的设备？</div>
+            <div class="faq-a">可以对照官方列出的最低配置以及社区反馈的实际体验。不同版本对硬件和系统的要求可能有差异，先查阅索引里的运行条件部分会有帮助。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">为什么信息索引中有些内容不完整？</div>
+            <div class="faq-a">因为 pg模拟器 相关的资料分散在多个平台，且部分细节会随版本更新而变化。我们更倾向于保留可验证的原始出处，不自行补全未经确认的信息。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">页面里的链接指向哪里？</div>
+            <div class="faq-a">你可以直接访问 <a href="https://index-portal-pg.com" class="inline-link">pg模拟器</a> 的主页获取更多上下文。这里仅做索引与摘要，详细内容建议以原始页面为准。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接（无“进入、点击”等词） -->
+    <div class="bottom-links">
+        <p>更多关于 <a href="https://index-portal-pg.com">pg模拟器</a> 的讨论与文档，可以在相关社区或知识库中继续查找。</p>
+        <p class="footer-note">资料整理 · 仅供信息参考 · 不做推荐或承诺</p>
+    </div>
+</div>
+</body>
+</html>
